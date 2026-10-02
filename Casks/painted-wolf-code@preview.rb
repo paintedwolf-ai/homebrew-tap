@@ -1,12 +1,13 @@
 cask "painted-wolf-code@preview" do
-  version "1.0.0-rc.3"
-  sha256 "584e24dc323557670cae759af1219c28c06a1b79dc5cfa7a1d72e3e7c5287f8f"
+  version "1.0.0"
+  sha256 "e27d8e49c576ed11d4c3e8d2d5d2026dcdc6f2cfe3c8eee499d28941376492ba"
 
   url "https://downloads.paintedwolf.dev/releases/v#{version}/painted-wolf-code_v#{version}_darwin-aarch64.dmg"
   name "Painted Wolf Code"
   desc "Local-first AI coding agent"
   homepage "https://paintedwolf.ai"
 
+  conflicts_with cask: "painted-wolf-code"
   depends_on arch: :arm64
   depends_on macos: ">= :sonoma"
 

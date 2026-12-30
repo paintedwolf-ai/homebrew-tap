@@ -1,0 +1,29 @@
+name: Formula
+on:
+  pull_request:
+    paths: ['Formula/**', '.github/workflows/formula.yml']
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install and test the proposed formula
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew tap paintedwolf-ai/tap "$GITHUB_WORKSPACE"
+
+          brew install paintedwolf-ai/tap/thinmint
+          cmp Formula/thinmint.rb "$(brew --prefix paintedwolf-ai/tap/thinmint)/.brew/thinmint.rb"
+          brew test paintedwolf-ai/tap/thinmint

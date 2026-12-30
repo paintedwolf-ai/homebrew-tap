@@ -13,9 +13,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check cask Ruby syntax
+      - name: Check Ruby syntax
         run: |
           set -euo pipefail
-          for cask in Casks/*.rb; do
-            ruby -c "$cask"
+          shopt -s nullglob
+          for file in Casks/*.rb Formula/*.rb; do
+            ruby -c "$file"
           done

@@ -25,7 +25,7 @@ class Thinmint < Formula
   end
 
   def install
-    bin.install File.basename(url) => "thinmint"
+    bin.install Dir["thinmint-*"].fetch(0) => "thinmint"
   end
 
   test do

@@ -23,6 +23,7 @@ jobs:
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           fi
           brew tap paintedwolf-ai/tap "$GITHUB_WORKSPACE"
-          cmp Formula/thinmint.rb "$(brew --repo paintedwolf-ai/tap)/Formula/thinmint.rb"
+
           brew install paintedwolf-ai/tap/thinmint
+          cmp Formula/thinmint.rb "$(brew --prefix paintedwolf-ai/tap/thinmint)/.brew/thinmint.rb"
           brew test paintedwolf-ai/tap/thinmint

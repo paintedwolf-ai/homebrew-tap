@@ -1,6 +1,6 @@
 # Homebrew tap
 
-Homebrew tap for Painted Wolf Code.
+Homebrew tap for Painted Wolf Code and [thinmint](https://github.com/paintedwolf-ai/thinmint).
 
 ## Contributions
 

@@ -15,9 +15,10 @@ jobs:
           persist-credentials: false
       - name: Check automation identities
         run: go -C .github/invariants test -count=1 .
-      - name: Check cask Ruby syntax
+      - name: Check Ruby syntax
         run: |
           set -euo pipefail
-          for cask in Casks/*.rb; do
-            ruby -c "$cask"
+          shopt -s nullglob
+          for file in Casks/*.rb Formula/*.rb; do
+            ruby -c "$file"
           done

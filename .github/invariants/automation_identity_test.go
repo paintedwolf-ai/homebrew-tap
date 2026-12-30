@@ -51,7 +51,7 @@ func automationIdentity(roots ...string) snib.Invariant {
 func TestAutomationIdentity(t *testing.T) {
 	c := snib.Load("../..", snib.Layout{})
 	defer c.Close()
-	if res := snib.Evaluate(c, automationIdentity(".github", "Casks")); res.Failed() {
+	if res := snib.Evaluate(c, automationIdentity(".github", "Casks", "Formula")); res.Failed() {
 		t.Fatal(res.String())
 	}
 }
